@@ -178,7 +178,7 @@ class TestSalesOrder(AccountsTestMixin, ERPNextTestSuite):
 		so.load_from_db()
 		self.assertEqual(so.per_billed, 0)
 
-	@IntegrationTestCase.change_settings(
+	@ERPNextTestSuite.change_settings(
 		"Accounts Settings", {"automatically_fetch_payment_terms": 1}
 	)  # Enable auto fetch
 	def test_make_sales_invoice_with_terms(self):
@@ -209,7 +209,7 @@ class TestSalesOrder(AccountsTestMixin, ERPNextTestSuite):
 		si1 = make_sales_invoice(so.name)
 		self.assertEqual(len(si1.get("items")), 0)
 
-	@IntegrationTestCase.change_settings(
+	@ERPNextTestSuite.change_settings(
 		"Accounts Settings", {"automatically_fetch_payment_terms": 1}
 	)  # Enable auto fetch
 	def test_auto_fetch_terms_enable(self):
@@ -225,7 +225,7 @@ class TestSalesOrder(AccountsTestMixin, ERPNextTestSuite):
 		si.insert()
 		si.submit()
 
-	@IntegrationTestCase.change_settings(
+	@ERPNextTestSuite.change_settings(
 		"Accounts Settings", {"automatically_fetch_payment_terms": 0}
 	)  # Disable auto fetch
 	def test_auto_fetch_terms_disable(self):
@@ -1714,7 +1714,7 @@ class TestSalesOrder(AccountsTestMixin, ERPNextTestSuite):
 		so.load_from_db()
 		self.assertRaises(frappe.LinkExistsError, so.cancel)
 
-	@IntegrationTestCase.change_settings("Accounts Settings", {"automatically_fetch_payment_terms": 1})
+	@ERPNextTestSuite.change_settings("Accounts Settings", {"automatically_fetch_payment_terms": 1})
 	def test_payment_terms_are_fetched_when_creating_sales_invoice(self):
 		from erpnext.accounts.doctype.payment_entry.test_payment_entry import (
 			create_payment_terms_template,

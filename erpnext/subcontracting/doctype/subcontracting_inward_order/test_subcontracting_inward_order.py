@@ -16,9 +16,10 @@ from erpnext.selling.doctype.sales_order.test_sales_order import make_sales_orde
 from erpnext.stock.doctype.item.test_item import make_item
 from erpnext.stock.doctype.stock_entry.stock_entry_utils import make_stock_entry
 from erpnext.stock.doctype.warehouse.test_warehouse import create_warehouse
+from erpnext.tests.utils import ERPNextTestSuite
 
 
-class IntegrationTestSubcontractingInwardOrder(IntegrationTestCase):
+class IntegrationTestSubcontractingInwardOrder(ERPNextTestSuite):
 	"""
 	Integration tests for SubcontractingInwardOrder.
 	Use this class for testing interactions between multiple components.
@@ -252,8 +253,8 @@ class IntegrationTestSubcontractingInwardOrder(IntegrationTestCase):
 		self.assertEqual(scio.items[0].delivered_qty, 2)
 		self.assertEqual(scio.items[0].returned_qty, 1)
 
-	@IntegrationTestCase.change_settings("Selling Settings", {"allow_delivery_of_overproduced_qty": 1})
-	@IntegrationTestCase.change_settings(
+	@ERPNextTestSuite.change_settings("Selling Settings", {"allow_delivery_of_overproduced_qty": 1})
+	@ERPNextTestSuite.change_settings(
 		"Manufacturing Settings", {"overproduction_percentage_for_work_order": 20}
 	)
 	def test_over_production_delivery(self):
@@ -286,7 +287,7 @@ class IntegrationTestSubcontractingInwardOrder(IntegrationTestCase):
 		delivery.items[0].qty = 6
 		self.assertRaises(frappe.ValidationError, delivery.submit)
 
-	@IntegrationTestCase.change_settings("Selling Settings", {"deliver_scrap_items": 1})
+	@ERPNextTestSuite.change_settings("Selling Settings", {"deliver_scrap_items": 1})
 	def test_scrap_delivery(self):
 		new_bom = frappe.copy_doc(frappe.get_doc("BOM", "BOM-Basic FG Item-001"))
 		new_bom.scrap_items.append(frappe.new_doc("BOM Scrap Item", item_code="Basic RM 2", qty=1))
