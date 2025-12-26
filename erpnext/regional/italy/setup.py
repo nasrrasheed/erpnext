@@ -231,6 +231,22 @@ def make_custom_fields(update=True):
 				description=_("Set this if the customer is a Public Administration company."),
 				depends_on='eval:doc.customer_type=="Company"',
 			),
+			dict(
+				fieldname="italy_customer_first_name",
+				label="First Name",
+				fieldtype="Data",
+				insert_after="salutation",
+				print_hide=1,
+				depends_on='eval:doc.customer_type!="Company"',
+			),
+			dict(
+				fieldname="italy_customer_last_name",
+				label="Last Name",
+				fieldtype="Data",
+				insert_after="italy_customer_first_name",
+				print_hide=1,
+				depends_on='eval:doc.customer_type!="Company"',
+			),
 		],
 		"Mode of Payment": [
 			dict(
